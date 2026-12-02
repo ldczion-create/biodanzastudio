@@ -81,7 +81,7 @@
    "name": "¿Mi música sale de mi computadora?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Tus canciones y tus datos quedan en tu equipo. Biodanza Studio no sube nada a internet."
+    "text": "No. Tus canciones, tus clases y tus participantes quedan en tu equipo. Solo cuando pedís reconocer una canción o usar la IA se manda lo justo para eso (una huella del sonido o los nombres), nunca tus archivos de música."
    }
   },
   {
@@ -144,6 +144,7 @@
     <button class="burger" aria-label="Abrir menú" aria-expanded="false"><span class="material-icons">menu</span></button>
     <nav class="links" id="menu">
       <a href="#funciones">Funciones</a>
+      <a href="#capturas">Capturas</a>
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
@@ -182,18 +183,39 @@
 
   <section id="funciones">
     <div class="wrap">
-      <div class="head rv"><h2>Todo lo que necesitás en un solo lugar</h2><p>Diez funciones pensadas para el día a día de quien facilita.</p></div>
+      <div class="head rv"><h2>Todo lo que necesitás en un solo lugar</h2><p>Pensado para el día a día de quien facilita.</p></div>
       <div class="grid">
-        <div class="card rv"><span class="material-icons">library_music</span><h3>Catálogo de música</h3><p>Toda tu colección en una lista clara y ordenada. El programa lee tu carpeta sin mover nada.</p></div>
-        <div class="card rv"><span class="material-icons">auto_fix_high</span><h3>Nombres limpios</h3><p>Corrige y unifica los nombres de canciones y artistas con un solo clic.</p></div>
+        <div class="card rv"><span class="material-icons">playlist_add</span><h3>Armá tus clases</h3><p>Elegís los ejercicios en orden y para cada uno te sugiere las canciones que ya usaste, y cuándo fue la última vez con ese grupo.</p></div>
+        <div class="card rv"><span class="material-icons">show_chart</span><h3>Comprobá la curva</h3><p>Un gráfico muestra la curva de tu clase junto a la curva de Biodanza, con el nivel de cada ejercicio y la energía de la música, y te avisa dónde revisar.</p></div>
+        <div class="card rv"><span class="material-icons">play_circle</span><h3>Modo clase</h3><p>Durante la clase, todo en grande: la consigna, la música en orden, la onda de la canción, dónde empieza y termina cada una, y bajar el volumen de a poco.</p></div>
+        <div class="card rv"><span class="material-icons">share</span><h3>Imprimí y compartí</h3><p>Sacá la clase en PDF, mandala por WhatsApp o en Excel. Un colega la carga en su programa y la tiene igual.</p></div>
+        <div class="card rv"><span class="material-icons">library_music</span><h3>Catálogo de música</h3><p>Toda tu colección en una lista clara, con su ejercicio y para escucharla ahí mismo. El programa lee tu carpeta sin mover nada.</p></div>
+        <div class="card rv"><span class="material-icons">auto_fix_high</span><h3>Nombres limpios</h3><p>Corrige y unifica los nombres de canciones y artistas, y los «Pista 03» pasan a tener nombre.</p></div>
         <div class="card rv"><span class="material-icons">content_copy</span><h3>Repetidas fuera</h3><p>Detecta canciones duplicadas comparando el sonido, no solo el nombre.</p></div>
-        <div class="card rv"><span class="material-icons">graphic_eq</span><h3>Reconoce canciones</h3><p>Completa los datos que faltan identificando la canción con AcoustID.</p></div>
-        <div class="card rv"><span class="material-icons">checklist</span><h3>Lista de ejercicios</h3><p>Incluye la lista oficial y unifica las distintas formas de escribirlos en castellano y portugués.</p></div>
-        <div class="card rv"><span class="material-icons">history</span><h3>Historial de clases</h3><p>Registra fecha, lugar, ejercicios y música de cada clase.</p></div>
-        <div class="card rv"><span class="material-icons">upload_file</span><h3>Importá tu historial</h3><p>Traé tus clases anteriores desde un Excel. Años de trabajo, de una vez.</p></div>
-        <div class="card rv"><span class="material-icons">groups</span><h3>Participantes y asistencia</h3><p>Anotá quién vino a cada clase y llevá el registro de tu grupo.</p></div>
-        <div class="card rv"><span class="material-icons">backup</span><h3>Copias y deshacer</h3><p>Copias de seguridad diarias automáticas y la posibilidad de volver atrás.</p></div>
-        <div class="card rv"><span class="material-icons">palette</span><h3>Cuatro temas</h3><p>Claro, Oscuro, Aluminio y Grafito. Elegís cómo se ve tu espacio de trabajo.</p></div>
+        <div class="card rv"><span class="material-icons">graphic_eq</span><h3>Reconoce tu música por el sonido</h3><p>Escucha las canciones sin nombre o sin artista y te dice cuáles son, como Shazam. Y si la grabación es una de las ya catalogadas, le pone su nombre y sus ejercicios.</p></div>
+        <div class="card rv"><span class="material-icons">auto_awesome</span><h3>Correcciones con IA</h3><p>La inteligencia artificial te propone cómo arreglar los nombres dudosos de canciones y artistas, y unifica tus ejercicios con sus nombres oficiales. Vos decidís qué se aplica.</p></div>
+        <div class="card rv"><span class="material-icons">checklist</span><h3>Ejercicios y catálogos</h3><p>La lista oficial de ejercicios, en castellano y portugués, y los discos de los catálogos IBF y Buenos Aires con sus ejercicios sugeridos.</p></div>
+        <div class="card rv"><span class="material-icons">history</span><h3>Historial de clases</h3><p>Fecha, lugar, ejercicios y música de cada clase, y cuántas veces diste cada ejercicio.</p></div>
+        <div class="card rv"><span class="material-icons">upload_file</span><h3>Importá tu historial</h3><p>Traé tus clases anteriores desde un Excel, y mirá qué canciones usabas que todavía no tenés.</p></div>
+        <div class="card rv"><span class="material-icons">groups</span><h3>Participantes y cuotas</h3><p>Anotá quién vino a cada clase y quién pagó la cuota de cada mes.</p></div>
+        <div class="card rv"><span class="material-icons">volume_up</span><h3>Volumen parejo</h3><p>Todas las canciones suenan igual de fuertes, sin tocar tus archivos.</p></div>
+        <div class="card rv"><span class="material-icons">backup</span><h3>Copias y deshacer</h3><p>Copias de seguridad automáticas todos los días y la posibilidad de volver atrás.</p></div>
+        <div class="card rv"><span class="material-icons">palette</span><h3>Siete temas</h3><p>Claro, Gris, Sepia, Verde, Oscuro, Noche y Fuego, y la letra más grande si la necesitás.</p></div>
+        <div class="card rv"><span class="material-icons">tour</span><h3>Fácil desde el primer día</h3><p>Un paso a paso de bienvenida te muestra lo principal. No hace falta saber de computación.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capturas">
+    <div class="wrap">
+      <div class="head rv"><h2>Así se ve</h2><p>Tocá una imagen para verla en grande.</p></div>
+      <div class="capturas">
+        <figure class="captura rv"><a href="img/capturas/inicio.webp"><img src="img/capturas/inicio.webp" alt="Captura de Biodanza Studio: Inicio" width="1360" height="820" loading="lazy"></a><figcaption><strong>Inicio</strong> · Lo que hay para revisar, tus últimas clases y tu música.</figcaption></figure>
+        <figure class="captura rv"><a href="img/capturas/armar-clase.webp"><img src="img/capturas/armar-clase.webp" alt="Captura de Biodanza Studio: Armar la clase" width="1360" height="820" loading="lazy"></a><figcaption><strong>Armar la clase</strong> · Elegís el ejercicio y te sugiere las canciones que ya usaste para él.</figcaption></figure>
+        <figure class="captura rv"><a href="img/capturas/curva.webp"><img src="img/capturas/curva.webp" alt="Captura de Biodanza Studio: Comprobar la curva" width="1360" height="820" loading="lazy"></a><figcaption><strong>Comprobar la curva</strong> · La curva de tu clase sobre la curva de Biodanza, ejercicio por ejercicio.</figcaption></figure>
+        <figure class="captura rv"><a href="img/capturas/modo-clase.webp"><img src="img/capturas/modo-clase.webp" alt="Captura de Biodanza Studio: Modo clase" width="1360" height="820" loading="lazy"></a><figcaption><strong>Modo clase</strong> · La clase en grande, con la música en orden, para usar mientras la das.</figcaption></figure>
+        <figure class="captura rv"><a href="img/capturas/musica.webp"><img src="img/capturas/musica.webp" alt="Captura de Biodanza Studio: Tu música" width="1360" height="820" loading="lazy"></a><figcaption><strong>Tu música</strong> · Buscá por canción, artista o ejercicio, y escuchala ahí mismo.</figcaption></figure>
+        <figure class="captura rv"><a href="img/capturas/clases.webp"><img src="img/capturas/clases.webp" alt="Captura de Biodanza Studio: Tus clases" width="1360" height="820" loading="lazy"></a><figcaption><strong>Tus clases</strong> · Cada clase con sus ejercicios, su música y quién vino.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -213,7 +235,7 @@
     <div class="wrap">
       <div class="head rv"><h2>Preguntas frecuentes</h2></div>
       <div class="faq">
-        <details class="rv"><summary>¿Mi música sale de mi computadora?</summary><p>No. Tus canciones y tus datos quedan en tu equipo. Biodanza Studio no sube nada a internet.</p></details>
+        <details class="rv"><summary>¿Mi música sale de mi computadora?</summary><p>No. Tus canciones, tus clases y tus participantes quedan en tu equipo. Solo cuando pedís reconocer una canción o usar la IA se manda lo justo para eso (una huella del sonido o los nombres), nunca tus archivos de música.</p></details>
         <details class="rv"><summary>¿Me borra archivos?</summary><p>Nunca sin preguntarte. Lo que quitás va a una papelera de la que siempre podés recuperarlo.</p></details>
         <details class="rv"><summary>¿Puedo traer mis clases anteriores?</summary><p>Sí. Si las tenés en un Excel, las importás y quedan cargadas con su fecha y su lugar.</p></details>
         <details class="rv"><summary>¿Funciona con la lista oficial de ejercicios?</summary><p>Sí. Reconoce los nombres oficiales aunque estén escritos en castellano o en portugués.</p></details>
@@ -250,6 +272,8 @@
 <a class="wa" href="https://wa.me/59898382989" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72A12.94 12.94 0 0 0 16.003 29C23.17 29 29 23.17 29 16S23.17 3 16.003 3zm0 23.7c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.98 1.02 1.06-3.88-.26-.4A10.67 10.67 0 0 1 5.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16s-4.8 10.7-10.7 10.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
 </a>
+
+<div class="visor" id="visor" hidden><img alt=""><button aria-label="Cerrar"><span class="material-icons">close</span></button></div>
 
 <script src="js/main.js"></script>
 </body>

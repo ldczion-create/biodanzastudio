@@ -16,3 +16,11 @@ oth.innerHTML=h;
 // Aparición gradual al hacer scroll
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+
+// Capturas: se ven en grande sin salir de la página (Esc o un clic para cerrar)
+var visor=document.getElementById('visor'),vimg=visor.querySelector('img');
+document.querySelectorAll('.captura a').forEach(function(a){a.addEventListener('click',function(e){
+  e.preventDefault();vimg.src=a.href;vimg.alt=a.querySelector('img').alt;visor.hidden=false;document.body.style.overflow='hidden'})});
+function cerrarVisor(){visor.hidden=true;vimg.src='';document.body.style.overflow=''}
+visor.addEventListener('click',cerrarVisor);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!visor.hidden)cerrarVisor()});
