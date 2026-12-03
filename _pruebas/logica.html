@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Pruebas de la lógica de la comunidad</title></head>
+<body>
+<pre id="resultado">corriendo…</pre>
+<script src="../_servidor/Logica.gs"></script>
+<script>
+// Pruebas de _servidor/Logica.gs (funciones puras). Se corren con: sh _pruebas/correr.sh
+var fallas = [], hechas = 0;
+function prueba(nombre, fn) {
+  hechas++;
+  try { fn(); } catch (e) { fallas.push(nombre + ": " + e.message); }
+}
+function igual(a, b, que) {
+  var x = JSON.stringify(a), y = JSON.stringify(b);
+  if (x !== y) throw new Error((que || "") + " esperaba " + y + " y dio " + x);
+}
+function si(c, que) { if (!c) throw new Error(que || "no se cumplió"); }
+
+prueba("validar: lo obligatorio", function () {
+  igual(validarEnvio("conversaciones", {titulo: "", texto: "hola"}).error, "falta_titulo");
+  igual(validarEnvio("conversaciones", {titulo: "Algo", texto: "  "}).error, "falta_texto");
+  igual(validarEnvio("cualquiera", {}).error, "tipo");
+  si(validarEnvio("conversaciones", {titulo: "Algo", texto: "hola"}).ok);
+});
+
+prueba("validar: limpia, corta y no deja fórmulas", function () {
+  var v = validarEnvio("conversaciones", {titulo: "  Un   título\ncon salto ", texto: "Renglón 1\r\nRenglón 2\u0007",
+                                       extra: "no va"});
+  igual(v.datos.titulo, "Un título con salto");
+  igual(v.datos.texto, "Renglón 1\nRenglón 2", "el texto conserva los renglones");
+  si(!("extra" in v.datos), "lo que no es del tipo no se guarda");
+  igual(validarEnvio("conversaciones", {titulo: "=HYPERLINK(\"x\")", texto: "a"}).datos.titulo.charAt(0), "'");
+  igual(validarEnvio("conversaciones", {titulo: "x".repeat(500), texto: "a"}).datos.titulo.length, 120);
+});
+
+prueba("validar: eventos (fecha y enlace)", function () {
+  igual(validarEnvio("eventos", {titulo: "Taller", fecha_evento: "2027-02-30"}).error, "fecha");
+  igual(validarEnvio("eventos", {titulo: "Taller", fecha_evento: "15/03/2027"}).error, "fecha");
+  igual(validarEnvio("eventos", {titulo: "Taller", fecha_evento: "2027-03-15", enlace: "javascript:alert(1)"}).error,
+        "enlace");
+  si(validarEnvio("eventos", {titulo: "Taller", fecha_evento: "2027-03-15", enlace: "https://ej.com/a"}).ok);
+});
+
+prueba("archivos: tipos y tamaño", function () {
+  igual(revisarArchivo("clase.pdf", "application/pdf", 1000), {ok: true, mime: "application/pdf"});
+  igual(revisarArchivo("Foto.JPG", "image/jpeg", 1000).mime, "image/jpeg", "la extensión en mayúsculas");
+  igual(revisarArchivo("tema.mp3", "audio/mpeg", 1000).error, "tipo_archivo", "audio no");
+  igual(revisarArchivo("tema.pdf", "audio/mpeg", 1000).error, "tipo_archivo", "extensión que miente");
+  igual(revisarArchivo("sinextension", "", 10).error, "tipo_archivo");
+  igual(revisarArchivo("hoja.xlsx", "", 10).ok, true, "sin tipo: vale el de la extensión");
+  igual(revisarArchivo("a.pdf", "application/pdf", 0).error, "vacio");
+  igual(revisarArchivo("a.pdf", "application/pdf", 10 * 1024 * 1024 + 1).error, "grande");
+  igual(nombreSeguro("C:\\Users\\Ana\\mis <cosas>.pdf"), "mis cosas.pdf", "sin carpetas ni caracteres raros");
+});
+
+prueba("ver: aprobado para todos, pendiente para su autor, el correo nunca sale", function () {
+  var regs = [
+    {id: "1", estado: "aprobado", autor_email: "ana@x.com", fecha_creacion: "2026-12-01"},
+    {id: "2", estado: "pendiente", autor_email: "Ana@x.com", fecha_creacion: "2026-12-03"},
+    {id: "3", estado: "pendiente", autor_email: "beto@x.com", fecha_creacion: "2026-12-02"},
+    {id: "4", estado: "rechazado", autor_email: "ana@x.com", fecha_creacion: "2026-12-04"},
+    {id: "5", estado: "eliminado", autor_email: "ana@x.com", fecha_creacion: "2026-12-05"}
+  ];
+  igual(listarVisibles(regs, "", false).map(function (r) { return r.id; }), ["1"], "sin sesión");
+  igual(listarVisibles(regs, "ana@x.com", false).map(function (r) { return r.id; }), ["2", "1"], "Ana");
+  igual(listarVisibles(regs, "admin@x.com", true).length, 5, "el admin ve todo (también lo eliminado)");
+  si(!("autor_email" in listarVisibles(regs, "ana@x.com", false)[0]), "sin correo del autor");
+  si("autor_email" in listarVisibles(regs, "admin@x.com", true)[0], "el admin sí lo ve");
+  si(!("drive_file_id" in paraMostrar({id: "1", drive_file_id: "abc"}, true)), "el id de Drive nunca sale");
+});
+
+prueba("administradores y estados", function () {
+  si(esAdministrador("Luis@Gmail.com", "luis@gmail.com, otro@x.com"));
+  si(!esAdministrador("x@y.com", "luis@gmail.com"));
+  si(!esAdministrador("", ""));
+  si(estadoValido("aprobado") && !estadoValido("borrado"));
+});
+
+prueba("límite de envíos", function () {
+  si(dentroDelLimite(0) && dentroDelLimite(9) && !dentroDelLimite(10));
+});
+
+prueba("token de Google", function () {
+  var bueno = {aud: "CID", iss: "https://accounts.google.com", exp: "2000", email: "Ana@Gmail.com",
+               email_verified: "true", name: "Ana Pérez"};
+  igual(revisarToken(bueno, "CID", 1000), {ok: true, email: "ana@gmail.com", nombre: "Ana Pérez"});
+  igual(revisarToken(Object.assign({}, bueno, {aud: "OTRO"}), "CID", 1000).error, "sesion", "de otra aplicación");
+  igual(revisarToken(bueno, "CID", 3000).error, "sesion_vencida");
+  igual(revisarToken(Object.assign({}, bueno, {email_verified: "false"}), "CID", 1000).error, "correo_sin_verificar");
+  igual(revisarToken(Object.assign({}, bueno, {iss: "malo.com"}), "CID", 1000).error, "sesion");
+  igual(revisarToken(bueno, "", 1000).error, "sesion", "sin CLIENT_ID cargado no entra nadie");
+});
+
+prueba("respuestas: a qué se responde y cómo se agrupan", function () {
+  si(validarEnvio("respuestas", {tipo_padre: "conversaciones", id_padre: "con-1", texto: "¡Buena idea!"}).ok);
+  igual(validarEnvio("respuestas", {tipo_padre: "usuarios", id_padre: "x", texto: "a"}).error, "tipo");
+  igual(validarEnvio("respuestas", {tipo_padre: "conversaciones", id_padre: "con-1", texto: " "}).error, "falta_texto");
+  si(seResponde("eventos", {estado: "aprobado"}));
+  si(!seResponde("eventos", {estado: "pendiente"}), "a lo pendiente no se le responde");
+  si(!seResponde("eventos", null), "a lo que no está, tampoco");
+  var items = [{id: "con-1", estado: "aprobado"}, {id: "con-2", estado: "aprobado"}];
+  var resp = [
+    {id: "r1", id_padre: "con-1", estado: "aprobado", autor_email: "a@x.com", fecha_creacion: "2026-12-01", texto: "primera"},
+    {id: "r2", id_padre: "con-1", estado: "aprobado", autor_email: "b@x.com", fecha_creacion: "2026-12-02", texto: "segunda"},
+    {id: "r3", id_padre: "con-1", estado: "pendiente", autor_email: "b@x.com", fecha_creacion: "2026-12-03", texto: "mía"},
+    {id: "r4", id_padre: "con-2", estado: "rechazado", autor_email: "a@x.com", fecha_creacion: "2026-12-01", texto: "no"}
+  ];
+  var r = agregarRespuestas(items, resp, "", false);
+  igual(r[0].respuestas.map(function (x) { return x.texto; }), ["primera", "segunda"], "en orden, como una charla");
+  igual(r[1].respuestas, [], "lo rechazado no se ve");
+  igual(agregarRespuestas(items, resp, "b@x.com", false)[0].respuestas.length, 3, "la pendiente propia sí");
+  si(!("autor_email" in r[0].respuestas[0]), "sin correos");
+  si(!("respuestas" in items[0]), "no cambia la lista original");
+});
+
+prueba("planilla: filas y objetos", function () {
+  var filas = [["id", "titulo", "estado"], ["s-1", "Hola", "aprobado"], ["", "", ""]];
+  igual(filasAObjetos(filas), [{id: "s-1", titulo: "Hola", estado: "aprobado"}], "las filas vacías no cuentan");
+  igual(objetoAFila(["id", "estado", "otra"], {estado: "pendiente", id: "x"}), ["x", "pendiente", ""]);
+  igual(columnasDe("errores").slice(-2), ["version_programa", "sistema_operativo"]);
+});
+
+document.getElementById("resultado").textContent =
+  (fallas.length ? "FALLARON " + fallas.length + " de " + hechas + "\n" + fallas.join("\n") : "OK " + hechas + " pruebas");
+</script>
+</body>
+</html>

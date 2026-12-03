@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comunidad · Biodanza Studio</title>
+<meta name="description" content="La comunidad de Biodanza Studio: conversaciones, archivos compartidos, eventos y ayuda entre facilitadores de Biodanza.">
+<link rel="canonical" href="https://biodanzastudio.com/comunidad/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Biodanza Studio">
+<meta property="og:url" content="https://biodanzastudio.com/comunidad/">
+<meta property="og:title" content="Comunidad · Biodanza Studio">
+<meta property="og:description" content="Conversaciones, archivos compartidos, eventos y ayuda entre facilitadores de Biodanza.">
+<meta property="og:image" content="https://biodanzastudio.com/img/compartir.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="../css/estilos.css">
+<link rel="stylesheet" href="comunidad.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="theme-color" content="#FAF9F6">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../"><img src="../img/logo-96.png" alt="" width="36" height="36">Biodanza Studio</a>
+    <div class="nav-derecha">
+      <nav class="links-comunidad" aria-label="Sitio">
+        <a href="../">El programa</a>
+        <a href="./" aria-current="page">Comunidad</a>
+      </nav>
+      <div id="sesion" class="sesion"></div>
+    </div>
+  </div>
+</header>
+
+<main class="comunidad">
+  <section class="cabeza-comunidad">
+    <div class="wrap">
+      <p id="modo-prueba" class="modo-prueba" hidden>Modo de prueba: lo que ves son ejemplos (todavía no está conectado el servidor).</p>
+      <h1>Comunidad</h1>
+      <p class="sub">Un lugar para compartir entre quienes usan Biodanza Studio. Leer es libre; para publicar, entrá con tu cuenta de Google. Lo nuevo pasa por una revisión antes de aparecer; las respuestas se publican enseguida.</p>
+    </div>
+  </section>
+
+  <section class="cuerpo-comunidad">
+    <div class="wrap">
+      <div class="pestanas" role="tablist" aria-label="Secciones de la comunidad">
+        <button type="button" role="tab" data-tipo="conversaciones" aria-controls="panel"><span class="material-icons" aria-hidden="true">forum</span>Conversaciones</button>
+        <button type="button" role="tab" data-tipo="archivos" aria-controls="panel"><span class="material-icons" aria-hidden="true">folder_shared</span>Archivos</button>
+        <button type="button" role="tab" data-tipo="eventos" aria-controls="panel"><span class="material-icons" aria-hidden="true">event</span>Eventos</button>
+        <button type="button" role="tab" data-tipo="errores" aria-controls="panel"><span class="material-icons" aria-hidden="true">support</span>Ayuda</button>
+      </div>
+      <div id="panel" role="tabpanel">
+        <div class="barra-panel">
+          <p id="intro" class="intro-panel"></p>
+          <button id="nuevo" class="btn chico" type="button"></button>
+        </div>
+        <div id="lista" class="lista" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="formulario" aria-labelledby="form-titulo">
+  <form id="form" method="dialog" novalidate>
+    <h2 id="form-titulo"></h2>
+    <div id="campos"></div>
+    <p class="nota">Lo que mandes lo revisamos antes de publicarlo. Se muestra tu nombre, nunca tu correo.</p>
+    <p id="form-estado" class="aviso" role="status"></p>
+    <div class="form-botones">
+      <button id="form-cancelar" class="btn ghost chico" type="button">Cancelar</button>
+      <button id="form-enviar" class="btn chico" type="submit">Enviar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="cartel" class="cartel" role="status" hidden></div>
+
+<footer>
+  <div class="wrap pie">
+    <a class="pie-marca" href="../"><img src="../img/logo-96.png" alt="" width="44" height="44">Biodanza Studio</a>
+    <div class="pie-texto">
+      <p>© 2026 Biodanza Studio</p>
+      <p>Herramienta independiente, sin afiliación a ninguna escuela u organización oficial de Biodanza.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

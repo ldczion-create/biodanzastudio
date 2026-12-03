@@ -1,0 +1,5 @@
+# GitHub Pages arma el sitio con Jekyll: esto no se publica (notas de trabajo). Las carpetas que empiezan con «_»
+# (_servidor, _pruebas) tampoco se publican.
+exclude:
+  - CLAUDE.md
+  - README.md
