@@ -399,10 +399,18 @@
 
 <section id="instalar">
   <div class="wrap">
-    <div class="cabeza rv"><span class="eti">Cómo instalarlo</span><h2>En Mac, la primera vez hay que darle permiso.</h2>
-      <p class="sub">Mac frena los programas que no se compran en su tienda. Es normal: se le da permiso una sola vez y después abre como cualquier otro.</p></div>
+    <div class="cabeza rv"><span class="eti">Cómo instalarlo</span>
+      <div class="sistemas" role="tablist" aria-label="Tu computadora">
+        <button type="button" role="tab" data-so="mac" aria-selected="false">Mac</button>
+        <button type="button" role="tab" data-so="windows" aria-selected="true">Windows</button>
+        <button type="button" role="tab" data-so="linux" aria-selected="false">Linux</button>
+      </div>
+    </div>
+    <div class="so" data-so="mac" hidden>
+      <div class="cabeza"><h2>En Mac, la primera vez hay que darle permiso.</h2>
+        <p class="sub">Mac frena los programas que no se compran en su tienda. Es normal: se le da permiso una sola vez y después abre como cualquier otro.</p></div>
     <div class="pasos-mac">
-      <article class="paso-mac rv">
+      <article class="paso-mac">
         <span class="num">1</span>
         <h3>Arrastralo a Aplicaciones</h3>
         <p>Abrí el archivo que bajaste (<b>BiodanzaStudio-1.0-Mac.dmg</b>) y arrastrá <b>Biodanza Studio</b> a la carpeta <b>Aplicaciones</b>.</p>
@@ -415,7 +423,7 @@
           </div>
         </div>
       </article>
-      <article class="paso-mac rv">
+      <article class="paso-mac">
         <span class="num">2</span>
         <h3>Abrilo: Mac lo frena</h3>
         <p>Abrilo desde Aplicaciones. Aparece un aviso de que Apple no pudo verificarlo. Tocá <b>«Listo»</b> (no «Trasladar a la papelera»).</p>
@@ -428,7 +436,7 @@
           </div>
         </div>
       </article>
-      <article class="paso-mac rv">
+      <article class="paso-mac">
         <span class="num">3</span>
         <h3>Dale permiso, una sola vez</h3>
         <p>Abrí <b>Configuración del Sistema → Privacidad y seguridad</b>, bajá hasta <b>Seguridad</b> y tocá <b>«Abrir igualmente»</b>. Te pide tu contraseña de la Mac: confirmá con «Abrir igualmente». Listo.</p>
@@ -445,11 +453,83 @@
         </div>
       </article>
     </div>
-    <div class="otros-sistemas rv">
-      <p><b>En Windows:</b> si aparece «Windows protegió su PC», tocá <b>«Más información»</b> y después <b>«Ejecutar de todas formas»</b>. También pasa una sola vez.</p>
-      <p><b>En Linux:</b> abrí el archivo <b>.deb</b> y tocá «Instalar». Trae todo lo que necesita.</p>
-      <p class="chico">¿Por qué pasa? Apple y Microsoft piden un pago anual para no mostrar estos avisos. El programa es el mismo y tus datos no corren ningún riesgo. ¿Dudas? <a href="https://wa.me/59898382989" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
+      <p class="por-que">¿Por qué pasa? Apple pide un pago anual para no mostrar este aviso. El programa es el mismo y tus datos no corren ningún riesgo.</p>
     </div>
+    <div class="so" data-so="windows">
+      <div class="cabeza"><h2>En Windows, la primera vez hay que confirmarlo.</h2>
+        <p class="sub">Windows avisa con los programas nuevos que todavía no conoce. Es normal: se confirma una sola vez.</p></div>
+    <div class="pasos-mac">
+      <article class="paso-mac">
+        <span class="num">1</span>
+        <h3>Abrí el instalador</h3>
+        <p>Abrí el archivo que bajaste: <b>BiodanzaStudio-1.0-Windows.exe</b> (está en Descargas).</p>
+        <div class="mac-ventana win" aria-hidden="true">
+          <div class="win-barra"><span class="material-icons">folder</span>Descargas</div>
+          <div class="mac-dmg"><div class="mac-icono"><img src="img/icono-192.png" alt="" width="64" height="64"><span>BiodanzaStudio-1.0-Windows.exe</span></div></div>
+        </div>
+      </article>
+      <article class="paso-mac">
+        <span class="num">2</span>
+        <h3>Windows lo frena: «Más información»</h3>
+        <p>Aparece un aviso azul, «Windows protegió su PC». No hay botón para seguir a la vista: tocá <b>«Más información»</b>.</p>
+        <div class="mac-ventana win" aria-hidden="true">
+          <div class="win-smart">
+            <b>Windows protegió su PC</b>
+            <small>Windows SmartScreen impidió el inicio de una aplicación no reconocida. Si ejecuta esta aplicación, podría poner en riesgo su PC.</small>
+            <span class="win-link marcado-link">Más información</span>
+            <div class="win-botones"><span>No ejecutar</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="paso-mac">
+        <span class="num">3</span>
+        <h3>«Ejecutar de todas formas»</h3>
+        <p>Ahora aparece el botón <b>«Ejecutar de todas formas»</b>: tocalo y seguí los pasos del instalador. Pasa una sola vez.</p>
+        <div class="mac-ventana win" aria-hidden="true">
+          <div class="win-smart">
+            <b>Windows protegió su PC</b>
+            <small>Aplicación: BiodanzaStudio-1.0-Windows.exe<br>Editor: Editor desconocido</small>
+            <div class="win-botones"><span class="marcado">Ejecutar de todas formas</span><span>No ejecutar</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+      <p class="por-que">¿Por qué pasa? Microsoft pide un pago anual para no mostrar este aviso. El programa es el mismo y tus datos no corren ningún riesgo.</p>
+    </div>
+    <div class="so" data-so="linux" hidden>
+      <div class="cabeza"><h2>En Linux, se instala como cualquier programa.</h2>
+        <p class="sub">Para Ubuntu y parecidos (Linux Mint, Pop!_OS, Debian).</p></div>
+    <div class="pasos-mac">
+      <article class="paso-mac">
+        <span class="num">1</span>
+        <h3>Abrí el archivo .deb</h3>
+        <p>Abrí el archivo que bajaste: <b>BiodanzaStudio-1.0-Linux.deb</b> (está en Descargas). Se abre el instalador de programas.</p>
+        <div class="mac-ventana" aria-hidden="true">
+          <div class="mac-barra"><span>Descargas</span></div>
+          <div class="mac-dmg"><div class="mac-icono"><span class="material-icons carpeta" style="color:#E95420">inventory_2</span><span>BiodanzaStudio-1.0-Linux.deb</span></div></div>
+        </div>
+      </article>
+      <article class="paso-mac">
+        <span class="num">2</span>
+        <h3>Tocá «Instalar»</h3>
+        <p>Tocá <b>«Instalar»</b> y poné tu contraseña de la computadora. Trae todo lo que necesita: no hay que instalar nada más.</p>
+        <div class="mac-ventana" aria-hidden="true">
+          <div class="mac-barra"><span>Instalar programas</span></div>
+          <div class="lin-instalar"><img src="img/icono-192.png" alt="" width="56" height="56"><div><b>Biodanza Studio</b><small>Paquete local</small></div><span class="marcado">Instalar</span></div>
+        </div>
+      </article>
+      <article class="paso-mac">
+        <span class="num">3</span>
+        <h3>Abrilo desde el menú</h3>
+        <p>Buscalo en el menú de aplicaciones como <b>Biodanza Studio</b>. Si preferís la terminal: <code>sudo apt install ./BiodanzaStudio-1.0-Linux.deb</code></p>
+        <div class="mac-ventana" aria-hidden="true">
+          <div class="mac-barra"><span>Aplicaciones</span></div>
+          <div class="mac-dmg"><div class="mac-icono"><img src="img/icono-192.png" alt="" width="64" height="64"><span>Biodanza Studio</span></div></div>
+        </div>
+      </article>
+    </div>
+    </div>
+    <p class="por-que">¿Dudas? <a href="https://wa.me/59898382989" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
   </div>
 </section>
 

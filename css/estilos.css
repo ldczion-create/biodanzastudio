@@ -189,6 +189,29 @@ section{padding:104px 0}
 .mac-panel .tit{font-weight:700;color:#444}
 .paso-mac .mac-panel p{margin:0;color:#333;font-size:12.5px;line-height:1.4}
 .boton-mac{padding:5px 12px;border-radius:7px;background:#E4E4E4;font-size:13px}
+.sistemas{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sistemas button{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--violeta);background:transparent;color:var(--violeta);font:inherit;font-weight:700;cursor:pointer}
+.sistemas button[aria-selected="true"]{background:var(--violeta);color:#fff}
+.so[hidden]{display:none}
+.so .cabeza{margin-bottom:44px}
+.por-que{margin-top:28px;color:var(--suave);font-size:15px}
+.paso-mac code{font-size:13px;background:var(--crema);padding:2px 6px;border-radius:6px;word-break:break-all}
+.win{font-family:'Segoe UI',system-ui,sans-serif}
+.win-barra{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#F3F3F3;border-bottom:1px solid #DDD;font-size:12px;color:#333}
+.win-barra .material-icons{font-size:16px;color:#E8B23A}
+.win-smart{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;background:#0B5CAD;color:#fff;text-align:left}
+.win-smart b{font-size:17px;font-weight:600}
+.win-smart small{font-size:12px;line-height:1.45;color:#E3EEF9}
+.win-link{font-size:13px;text-decoration:underline;padding:2px 4px}
+.marcado-link{outline:3px solid var(--oro);outline-offset:2px;border-radius:4px}
+.win-botones{display:flex;gap:8px;align-self:flex-end;flex-wrap:wrap;justify-content:flex-end}
+.win-botones span{padding:6px 14px;border:1px solid #fff;font-size:13px}
+.win-botones .marcado{background:#fff!important;color:#0B5CAD!important}
+.lin-instalar{display:flex;align-items:center;gap:12px;padding:20px 16px;background:#fff}
+.lin-instalar img{border-radius:12px}
+.lin-instalar div{display:flex;flex-direction:column;font-size:13px;flex:1;min-width:0}
+.lin-instalar small{color:#777}
+.lin-instalar .marcado{padding:7px 14px;border-radius:7px;font-size:13px;background:#E95420!important}
 .otros-sistemas{display:flex;flex-direction:column;gap:10px;margin-top:36px;padding-top:24px;border-top:1px solid #D9D1BE;max-width:900px}
 .otros-sistemas p{color:var(--suave)}
 .otros-sistemas b{color:var(--texto)}

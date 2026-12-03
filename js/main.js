@@ -21,6 +21,15 @@
     el.innerHTML = (os ? "También para " : "Para ") + partes.join(" y ") + ".";
   });
 
+  // cómo instalarlo: el de tu computadora (Mac, Windows o Linux); en el celular, Windows (con los botones se cambia)
+  var pestanasSO = document.querySelectorAll('.sistemas button');
+  function mostrarSO(so) {
+    pestanasSO.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.so === so); });
+    document.querySelectorAll('.so').forEach(function (d) { d.hidden = d.dataset.so !== so; });
+  }
+  pestanasSO.forEach(function (b) { b.addEventListener('click', function () { mostrarSO(b.dataset.so); }); });
+  mostrarSO(os === "Mac" ? "mac" : os === "Linux" ? "linux" : "windows");
+
   // la curva de ejemplo: tocar un punto muestra su ejercicio
   var D = [[1, "Ronda de iniciación", "É D'Oxum · Branka", "2,9 · Medio", "Sobre la curva."],
            [2, "Caminar sueltos", "Saudade · Cesaria Evora", "4,0 · Activo", "Sobre la curva."],
