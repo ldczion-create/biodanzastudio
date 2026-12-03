@@ -23,13 +23,18 @@ entregables en ~/Downloads y abiertos, nunca /tmp). Además:
 
 ## Diseño (el mismo en todo el sitio)
 
-Decidido por Luis (2026-12-03): la comunidad usa el diseño de la portada, no el de un documento anterior (Poppins,
-verde azulado y naranja: descartado).
-- Colores: fondo `#FAF9F6`, azul `#2D4A6B` (principal), oscuro `#14222F`, texto `#2b3440`, gris `#5b6674`,
-  líneas `#e6e2da`. Logo: figura dorada sobre violeta (`img/logo-96.png`, `img/icono-512.png`).
-- Letras: Cormorant Garamond (títulos) y DM Sans (texto), de Google Fonts. Íconos: Material Icons.
+Desde 2026-12-03 (Luis aprobó la maqueta): la portada combina la propuesta de Mario Celano (portada oscura con la
+curva de una clase real que se toca, «Antes, durante y después», «De Pista 03 a…», privacidad, precio) con lo del sitio
+anterior (logo, capturas reales con visor, descarga según el sistema, SEO). La Comunidad usa la misma hoja
+(`css/estilos.css`) y le suma `comunidad/comunidad.css`.
+- Colores (del logo): violeta oscuro `#171331` (fondo de arriba, pie), `#241F47`, violeta `#2E1F7A`, dorado
+  `#F2A93B` (botones), crema `#F5F1E8` (fondo), arena `#ECE5D6`, texto `#171331`, gris `#4A4568`.
+- Letras: Bricolage Grotesque (títulos) y DM Sans (texto), de Google Fonts. Íconos: Material Icons.
+- Capturas del programa: tema **Noche** (combina con la web), 1360×820, webp, sin datos sensibles: «Centro Cultural»
+  en lugar del lugar real, Modo clase con la Clase 3 de Rosario.
+- Sin el nombre de Luis (no quiere firmarlo) y sin número de precio hasta que lo decida.
 - Accesible: contraste 4.5:1, botones y enlaces reales, `label` en cada campo, anda en el celular (sin que la página
-  se ensanche: grillas con `minmax(0,1fr)`).
+  se ensanche: grillas con `minmax(0,1fr)`; el menú pasa al ☰ por debajo de 1020 px).
 
 ## Comunidad
 
