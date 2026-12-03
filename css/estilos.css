@@ -28,6 +28,7 @@ section{padding:104px 0}
 .links{display:flex;align-items:center;gap:24px;font-size:16px}
 .links a{text-decoration:none;white-space:nowrap}
 .links a:hover{color:var(--oro)}
+.links a.btn,.links a.btn:hover{color:var(--noche)}   /* (el botón dorado: la letra oscura siempre, si no no se leía) */
 .burger{display:none;background:none;border:0;color:var(--claro);cursor:pointer;padding:6px}
 .burger .material-icons{font-size:30px}
 
