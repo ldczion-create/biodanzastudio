@@ -125,6 +125,14 @@
   },
   {
    "@type": "Question",
+   "name": "En Mac dice que no se puede abrir. ¿Qué hago?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Es normal la primera vez: Mac frena los programas que no vienen de su tienda. Tocá «Listo», abrí Configuración del Sistema → Privacidad y seguridad, bajá hasta Seguridad y tocá «Abrir igualmente». Se hace una sola vez. En Windows, si aparece «Windows protegió su PC»: «Más información» → «Ejecutar de todas formas»."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "¿En qué computadoras funciona?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -162,6 +170,7 @@
       <a href="#capturas">Capturas</a>
       <a href="#musica">Tu música</a>
       <a href="#precio">Precio</a>
+      <a href="#instalar">Instalar</a>
       <a href="#preguntas">Preguntas</a>
       <a href="comunidad/">Comunidad</a>
       <a class="btn chico" data-descarga href="#precio"><span class="material-icons" aria-hidden="true">download</span><span class="txt">Descargar</span></a>
@@ -183,7 +192,7 @@
           <a class="btn" data-descarga href="#precio"><span class="material-icons" aria-hidden="true">download</span><span class="txt">Probar 30 días gratis</span></a>
           <a class="enlace" href="#programa">Ver cómo funciona</a>
         </div>
-        <p class="nota"><span data-otros>Windows, Mac y Linux.</span> 30 días gratis. Tu música y tus datos quedan en tu computadora.</p>
+        <p class="nota"><span data-otros>Windows, Mac y Linux.</span> 30 días gratis. Tu música y tus datos quedan en tu computadora. <a href="#instalar">Cómo instalarlo</a></p>
       </div>
     </div>
 
@@ -383,7 +392,63 @@
       <span class="grande">Prueba gratis</span>
       <span style="color:#D5CFE6">30 días, con todo</span>
       <a class="btn" data-descarga href="#precio"><span class="material-icons" aria-hidden="true">download</span><span class="txt">Descargar y probar</span></a>
-      <p><span data-otros>Para Windows, Mac y Linux.</span> ¿Cuánto cuesta después? <a href="https://wa.me/59898382989" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
+      <p><span data-otros>Para Windows, Mac y Linux.</span> <a href="#instalar">Cómo instalarlo</a>. ¿Cuánto cuesta después? <a href="https://wa.me/59898382989" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <div class="cabeza rv"><span class="eti">Cómo instalarlo</span><h2>En Mac, la primera vez hay que darle permiso.</h2>
+      <p class="sub">Mac frena los programas que no se compran en su tienda. Es normal: se le da permiso una sola vez y después abre como cualquier otro.</p></div>
+    <div class="pasos-mac">
+      <article class="paso-mac rv">
+        <span class="num">1</span>
+        <h3>Arrastralo a Aplicaciones</h3>
+        <p>Abrí el archivo que bajaste (<b>BiodanzaStudio-1.0-Mac.dmg</b>) y arrastrá <b>Biodanza Studio</b> a la carpeta <b>Aplicaciones</b>.</p>
+        <div class="mac-ventana" aria-hidden="true">
+          <div class="mac-barra"><i></i><i></i><i></i><span>Biodanza Studio</span></div>
+          <div class="mac-dmg">
+            <div class="mac-icono"><img src="img/icono-192.png" alt="" width="64" height="64"><span>Biodanza Studio</span></div>
+            <span class="material-icons flecha">east</span>
+            <div class="mac-icono"><span class="material-icons carpeta">folder</span><span>Aplicaciones</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="paso-mac rv">
+        <span class="num">2</span>
+        <h3>Abrilo: Mac lo frena</h3>
+        <p>Abrilo desde Aplicaciones. Aparece un aviso de que Apple no pudo verificarlo. Tocá <b>«Listo»</b> (no «Trasladar a la papelera»).</p>
+        <div class="mac-ventana" aria-hidden="true">
+          <div class="mac-dialogo">
+            <span class="material-icons aviso">warning</span>
+            <b>No se abrió «Biodanza Studio»</b>
+            <small>Apple no pudo verificar que «Biodanza Studio» esté libre de software malicioso…</small>
+            <div class="mac-botones"><span>Trasladar a la papelera</span><span class="marcado">Listo</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="paso-mac rv">
+        <span class="num">3</span>
+        <h3>Dale permiso, una sola vez</h3>
+        <p>Abrí <b>Configuración del Sistema → Privacidad y seguridad</b>, bajá hasta <b>Seguridad</b> y tocá <b>«Abrir igualmente»</b>. Te pide tu contraseña de la Mac: confirmá con «Abrir igualmente». Listo.</p>
+        <div class="mac-ventana" aria-hidden="true">
+          <div class="mac-barra"><i></i><i></i><i></i><span>Privacidad y seguridad</span></div>
+          <div class="mac-config">
+            <div class="mac-lateral"><span>General</span><span>Apariencia</span><span class="activo">Privacidad y seguridad</span><span>Escritorio y Dock</span></div>
+            <div class="mac-panel">
+              <small class="tit">Seguridad</small>
+              <p>Se bloqueó el uso de «Biodanza Studio» para proteger tu Mac.</p>
+              <span class="boton-mac marcado">Abrir igualmente</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="otros-sistemas rv">
+      <p><b>En Windows:</b> si aparece «Windows protegió su PC», tocá <b>«Más información»</b> y después <b>«Ejecutar de todas formas»</b>. También pasa una sola vez.</p>
+      <p><b>En Linux:</b> abrí el archivo <b>.deb</b> y tocá «Instalar». Trae todo lo que necesita.</p>
+      <p class="chico">¿Por qué pasa? Apple y Microsoft piden un pago anual para no mostrar estos avisos. El programa es el mismo y tus datos no corren ningún riesgo. ¿Dudas? <a href="https://wa.me/59898382989" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
     </div>
   </div>
 </section>
@@ -397,6 +462,7 @@
       <details><summary>¿Puedo traer mis clases anteriores?</summary><p>Sí. Si las tenés en un Excel, las importás y quedan cargadas con su fecha y su lugar.</p></details>
       <details><summary>¿Funciona con la lista oficial de ejercicios?</summary><p>Sí. Reconoce los nombres oficiales, estén escritos en castellano o en portugués.</p></details>
       <details><summary>¿La curva me dice cómo dar la clase?</summary><p>No. Te muestra dónde quedó tu clase frente a la curva de Biodanza, como un espejo. La lectura del grupo es tuya. Podés elegir la curva de cada grupo: iniciación o profundización.</p></details>
+      <details><summary>En Mac dice que no se puede abrir. ¿Qué hago?</summary><p>Es normal la primera vez: Mac frena los programas que no vienen de su tienda. Tocá «Listo», abrí Configuración del Sistema → Privacidad y seguridad, bajá hasta Seguridad y tocá «Abrir igualmente». Se hace una sola vez. En Windows, si aparece «Windows protegió su PC»: «Más información» → «Ejecutar de todas formas».</p></details>
       <details><summary>¿En qué computadoras funciona?</summary><p>En Windows, Mac y Linux.</p></details>
       <details><summary>¿Cuánto cuesta?</summary><p>Los primeros 30 días son gratis. Después es un pago por año. Escribinos por WhatsApp y te contamos el precio.</p></details>
       <details><summary>¿Tengo que saber de computación?</summary><p>No. Un paso a paso de bienvenida te muestra lo principal.</p></details>

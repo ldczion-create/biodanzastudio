@@ -157,6 +157,43 @@ section{padding:104px 0}
 .tarjeta-precio p{font-size:15px;color:var(--lila)}
 .tarjeta-precio p a{color:var(--claro)}
 
+/* cómo instalarlo (las pantallas de la Mac, dibujadas: no son capturas) */
+#instalar{background:var(--arena)}
+.pasos-mac{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
+.paso-mac{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 28px 28px;border-radius:24px;background:#fff;border:1px solid var(--linea);min-width:0}
+.paso-mac .num{position:absolute;top:-16px;left:24px;width:36px;height:36px;border-radius:50%;background:var(--oro);color:var(--noche);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.paso-mac h3{font-size:26px;line-height:1.15}
+.paso-mac p{color:var(--suave);font-size:17px}
+.paso-mac p b{color:var(--texto)}
+.mac-ventana{margin-top:auto;border-radius:12px;background:#ECECEC;border:1px solid #CFCFCF;overflow:hidden;font-family:-apple-system,'Helvetica Neue',system-ui,sans-serif;color:#222;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.mac-barra{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#E2E2E2;border-bottom:1px solid #CFCFCF;font-size:12px;color:#555}
+.mac-barra i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.mac-barra i:nth-child(2){background:#FEBC2E}.mac-barra i:nth-child(3){background:#28C840}
+.mac-barra span{margin-left:auto;margin-right:auto;font-weight:600}
+.mac-dmg{display:flex;align-items:center;justify-content:space-around;padding:22px 10px;background:#fff}
+.mac-icono{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}
+.mac-icono img{border-radius:14px}
+.mac-icono .carpeta{font-size:64px;color:#5AA9F0}
+.mac-dmg .flecha{font-size:34px;color:var(--oro)}
+.mac-dialogo{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 18px;text-align:center;background:#F6F6F6}
+.mac-dialogo .aviso{font-size:40px;color:#F5A623}
+.mac-dialogo b{font-size:14px}
+.mac-dialogo small{font-size:12px;color:#555;line-height:1.35}
+.mac-botones{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px}
+.mac-botones span{padding:6px;border-radius:7px;background:#E4E4E4;font-size:13px}
+.marcado{outline:3px solid var(--oro);outline-offset:2px;background:#0A84FF!important;color:#fff!important;font-weight:600}
+.mac-config{display:flex;background:#fff;min-height:150px}
+.mac-lateral{display:flex;flex-direction:column;gap:2px;padding:10px 8px;background:#F0F0F0;border-right:1px solid #DDD;font-size:12px;width:120px;flex-shrink:0}
+.mac-lateral span{padding:4px 8px;border-radius:6px}
+.mac-lateral .activo{background:#0A84FF;color:#fff}
+.mac-panel{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;font-size:12.5px;min-width:0}
+.mac-panel .tit{font-weight:700;color:#444}
+.paso-mac .mac-panel p{margin:0;color:#333;font-size:12.5px;line-height:1.4}
+.boton-mac{padding:5px 12px;border-radius:7px;background:#E4E4E4;font-size:13px}
+.otros-sistemas{display:flex;flex-direction:column;gap:10px;margin-top:36px;padding-top:24px;border-top:1px solid #D9D1BE;max-width:900px}
+.otros-sistemas p{color:var(--suave)}
+.otros-sistemas b{color:var(--texto)}
+.otros-sistemas .chico{font-size:15px}
+
 /* preguntas */
 .faq{max-width:860px;margin:0 auto}
 .faq h2{font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.02;letter-spacing:-.03em;margin-bottom:32px}
