@@ -27,6 +27,7 @@ header .nav-derecha{display:flex;align-items:center;gap:22px}
 .cabeza-comunidad h1{font-size:clamp(40px,6vw,60px);font-weight:600;margin-bottom:12px}
 .cabeza-comunidad .sub{max-width:680px;margin:0;font-size:18px;color:var(--muted)}
 .modo-prueba{display:inline-block;margin:0 0 18px;padding:6px 14px;border-radius:999px;background:#fff4d6;color:#6b5200;font-size:14px}
+.modo-prueba[hidden]{display:none}   /* (sin esto el «display» le ganaba a «hidden» y el cartel salía siempre, con el servidor conectado) */
 
 .cuerpo-comunidad{padding:10px 0 80px}
 .pestanas{display:flex;gap:6px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
