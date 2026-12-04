@@ -71,3 +71,16 @@
   }, {threshold: .12});
   document.querySelectorAll('.rv').forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
 })();
+
+// videos: la imagen hasta que se toca; recién ahí se carga YouTube (más liviano y sin cookies hasta mirar)
+document.querySelectorAll('[data-video]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0';
+    f.title = b.getAttribute('aria-label').replace('Ver el video ', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+    f.focus();
+  });
+});
