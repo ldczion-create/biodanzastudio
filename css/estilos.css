@@ -177,7 +177,11 @@ section{padding:104px 0}
 /* cómo instalarlo (las pantallas de la Mac, dibujadas: no son capturas) */
 #instalar{background:var(--arena)}
 .pasos-mac{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
-.paso-mac{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 28px 28px;border-radius:24px;background:#fff;border:1px solid var(--linea);min-width:0}
+/* cada paso usa las filas de la grilla (subgrid): el título, el texto y el dibujo de los tres pasos empiezan a la
+   misma altura, y los tres dibujos tienen el mismo alto (su contenido, centrado) */
+.paso-mac{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:14px;align-content:start;padding:30px 28px 28px;border-radius:24px;background:#fff;border:1px solid var(--linea);min-width:0}
+.paso-mac>.mac-ventana{margin-top:0;align-self:stretch;display:flex;flex-direction:column}
+.paso-mac>.mac-ventana>:last-child{flex:1}
 .paso-mac .num{position:absolute;top:-16px;left:24px;width:36px;height:36px;border-radius:50%;background:var(--oro);color:var(--noche);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
 .paso-mac h3{font-size:26px;line-height:1.15}
 .paso-mac p{color:var(--suave);font-size:17px}
@@ -191,7 +195,7 @@ section{padding:104px 0}
 .mac-icono img{border-radius:14px}
 .mac-icono .carpeta{font-size:64px;color:#5AA9F0}
 .mac-dmg .flecha{font-size:34px;color:var(--oro)}
-.mac-dialogo{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 18px;text-align:center;background:#F6F6F6}
+.mac-dialogo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 18px;text-align:center;background:#F6F6F6}
 .mac-dialogo .aviso{font-size:40px;color:#F5A623}
 .mac-dialogo b{font-size:14px}
 .mac-dialogo small{font-size:12px;color:#555;line-height:1.35}
@@ -216,7 +220,7 @@ section{padding:104px 0}
 .win{font-family:'Segoe UI',system-ui,sans-serif}
 .win-barra{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#F3F3F3;border-bottom:1px solid #DDD;font-size:12px;color:#333}
 .win-barra .material-icons{font-size:16px;color:#E8B23A}
-.win-smart{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;background:#0B5CAD;color:#fff;text-align:left}
+.win-smart{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:18px;background:#0B5CAD;color:#fff;text-align:left}
 .win-smart b{font-size:17px;font-weight:600}
 .win-smart small{font-size:12px;line-height:1.45;color:#E3EEF9}
 .win-link{font-size:13px;text-decoration:underline;padding:2px 4px}
