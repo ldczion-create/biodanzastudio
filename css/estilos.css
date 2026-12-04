@@ -132,7 +132,8 @@ section{padding:104px 0}
 .video-ver:hover .video-play,.video-ver:focus-visible .video-play{transform:scale(1.08)}
 .video figcaption{margin-top:10px;font-size:15px;line-height:1.45;color:var(--suave)}
 .video figcaption strong{color:var(--texto)}
-.canal{margin-top:40px}
+.canal{margin-top:40px;display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px}
+.canal-texto{color:var(--suave);font-size:18px;max-width:620px}
 .btn.contorno{background:transparent;color:var(--texto);border-color:var(--texto)}
 .btn.contorno:hover{background:var(--texto);color:var(--crema)}
 
